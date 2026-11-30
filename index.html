@@ -1,88 +1,60 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827">
-<title>منچ آنلاین | بازی چهار نفره</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>منچ‌پلاس | منچ آنلاین چهار نفره</title>
 <style>
-:root{--bg:#0b1220;--panel:#151f31;--panel2:#1d2940;--text:#f4f7fb;--muted:#9ba9bd;--line:#2c3a52;--red:#f05252;--green:#22c58b;--yellow:#f6c445;--blue:#5797ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2b45 0,#0b1220 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer;border:0}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px max(16px,calc((100vw - 1180px)/2));border-bottom:1px solid #ffffff12;background:#0b1220bb;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#7c5cff,#28c7a5);display:grid;place-items:center;font-size:24px}
-.pill{color:#b9c7d9;background:#ffffff0d;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:12px}
-main{max-width:1180px;margin:auto;padding:24px 16px 48px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.intro h1{font-size:clamp(23px,4vw,34px);margin:0 0 8px}.intro p{margin:0;color:var(--muted);line-height:1.8}
-.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:18px;align-items:start}
-.panel{background:linear-gradient(160deg,#19263a,#121c2d);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 50px #0003}
-.board-wrap{display:flex;justify-content:center;align-items:center;padding:8px}
-.board{width:min(100%,590px);aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#e8edf5;border:5px solid #e8edf5;border-radius:12px;overflow:hidden;gap:1px}
-.cell{background:#f8fafc;position:relative;display:grid;place-items:center}
-.home{grid-column:span 6;grid-row:span 6;display:grid;place-items:center;padding:8%;position:relative}
-.home.red{background:#ef6262}.home.green{background:#34c995}.home.yellow{background:#f3c84d}.home.blue{background:#619cff}
-.base{width:100%;height:100%;background:#fff;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8%;padding:12%}
-.slot{border-radius:50%;background:#ffffff;border:3px solid #d5dce7;box-shadow:inset 0 2px 5px #0001}
-.track{background:#fff}.track.red{background:#ffd8d8}.track.green{background:#d1f8e9}.track.yellow{background:#fff0bd}.track.blue{background:#d8e7ff}
-.center{grid-column:7/span 3;grid-row:7/span 3;background:conic-gradient(var(--green) 0 25%,var(--yellow) 25% 50%,var(--red) 50% 75%,var(--blue) 75%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);margin:4px}
-.token{width:72%;height:72%;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 5px #0005;position:absolute;display:grid;place-items:center;color:white;font-size:clamp(8px,1.4vw,13px);font-weight:bold;text-shadow:0 1px 2px #0008}
-.token.red{background:#dc3434}.token.green{background:#0b9f70}.token.yellow{background:#d49a08}.token.blue{background:#286bd5}
-.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.btn{padding:12px 16px;border-radius:13px;font-weight:700;transition:.15s}.btn:active{transform:scale(.97)}.primary{background:linear-gradient(135deg,#8265ff,#5a7cff);color:white;box-shadow:0 8px 20px #655cff44}.secondary{background:#26344c;color:#e8eef8;border:1px solid #3a4b67}.danger{background:#4b222c;color:#ffb9c0;border:1px solid #71313e}.btn:disabled{opacity:.45;cursor:not-allowed}
-.dice{width:58px;height:58px;background:#fff;color:#172033;border-radius:15px;display:grid;place-items:center;font-size:32px;font-weight:900;box-shadow:0 7px 18px #0004}
-.status{color:var(--muted);font-size:13px;line-height:1.8;flex:1;min-width:140px}
-.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
-.player{background:#ffffff08;border:1px solid var(--line);padding:12px;border-radius:15px;display:flex;align-items:center;gap:10px;min-width:0}
-.dot{width:13px;height:13px;border-radius:50%;flex:none}.player b{font-size:13px}.player small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
-.section-title{font-size:15px;margin:0 0 12px}.room{display:flex;gap:8px;margin-bottom:18px}.room input{min-width:0;flex:1;background:#0c1525;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;direction:ltr}
-.voice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:#0d1928;border:1px solid var(--line);border-radius:15px;margin:12px 0}.voice p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.7}.mic-on{background:#087d5b;color:white}.log{max-height:130px;overflow:auto;color:var(--muted);font-size:12px;line-height:2}.note{font-size:11px;color:#8fa1ba;line-height:1.9;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-footer{text-align:center;color:#71819a;font-size:11px;padding:20px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.panel{padding:14px}.board-wrap{padding:0}.players{grid-template-columns:1fr 1fr}}
-@media(max-width:390px){.players{grid-template-columns:1fr}.btn{padding:11px 12px}.panel{border-radius:17px}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#172337;--line:#2c3c55;--muted:#a8b5c8;--red:#f05252;--green:#22c58b;--blue:#5797ff;--yellow:#f6c445}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#20324d,#0b1220 65%);color:#f7f9fc;font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:0}.top{padding:15px max(15px,calc((100vw - 1100px)/2));display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff16;background:#0b1220bb;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}.brand{font-weight:900;font-size:20px}.tag{font-size:12px;color:#b7c4d6;border:1px solid var(--line);padding:7px 11px;border-radius:30px}main{max-width:1100px;margin:auto;padding:22px 14px 45px}.intro{margin-bottom:18px}.intro h1{font-size:clamp(23px,4vw,34px);margin:0 0 8px}.intro p{margin:0;color:var(--muted);line-height:1.8}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.8fr);gap:16px;align-items:start}.panel{background:linear-gradient(145deg,#1b2a40,#121d2e);border:1px solid var(--line);border-radius:21px;padding:16px;box-shadow:0 16px 45px #0003}.board{display:block;width:100%;max-width:620px;margin:auto;background:#f4f6fa;border-radius:16px}.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{padding:11px 14px;border-radius:12px;font-weight:700}.primary{background:linear-gradient(130deg,#8065ff,#507bff);color:#fff}.secondary{background:#293952;color:#f2f5fa;border:1px solid #40516b}.btn:disabled{opacity:.4;cursor:not-allowed}.dice{width:52px;height:52px;background:#fff;color:#152238;border-radius:13px;display:grid;place-items:center;font-size:30px;font-weight:bold}.status{font-size:13px;color:#c1cede;line-height:1.8;flex:1;min-width:120px}.players{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 18px}.player{border:1px solid var(--line);background:#ffffff08;padding:10px;border-radius:13px;display:flex;align-items:center;gap:8px;font-size:12px}.dot{width:12px;height:12px;border-radius:50%;flex:none}.muted{color:var(--muted);font-size:12px;line-height:1.8}.room{display:flex;gap:7px;margin:10px 0}.room input{width:100%;min-width:0;background:#0d1727;border:1px solid var(--line);border-radius:11px;color:white;padding:11px;direction:ltr}.title{font-size:15px;margin:0 0 8px}.voice{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#0d1727;border:1px solid var(--line);border-radius:13px;margin:10px 0}.voice small{display:block;color:var(--muted);margin-top:5px}.on{background:#087d5b;color:white}.log{max-height:125px;overflow:auto;font-size:11px;color:#b7c4d6;line-height:2}.hint{font-size:11px;color:#8fa1ba;line-height:1.9;border-top:1px solid var(--line);padding-top:10px;margin-top:13px}footer{text-align:center;color:#74839a;font-size:11px;padding:20px}@media(max-width:820px){.layout{grid-template-columns:1fr}.panel{padding:12px}}@media(max-width:390px){.players{grid-template-columns:1fr 1fr}.btn{padding:10px}}
+</style></head>
 <body>
-<header><div class="brand"><div class="logo">🎲</div><span>منچ‌پلاس</span></div><span class="pill">نسخه آزمایشی · ۴ نفره</span></header>
-<main>
- <div class="intro"><div><h1>بازی منچ چهار نفره</h1><p>اتاق بساز، دوستانت را دعوت کن و برای شروع بازی آماده شو.</p></div><span class="pill" id="connection">● آفلاین / نمایشی</span></div>
- <div class="layout">
-  <section class="panel">
-   <div class="board-wrap"><div class="board" id="board" aria-label="صفحه بازی منچ">
-    <div class="home red" style="grid-column:1/span 6;grid-row:1/span 6"><div class="base"><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i></div></div>
-    <div class="home green" style="grid-column:10/span 6;grid-row:1/span 6"><div class="base"><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i></div></div>
-    <div class="home blue" style="grid-column:1/span 6;grid-row:10/span 6"><div class="base"><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i></div></div>
-    <div class="home yellow" style="grid-column:10/span 6;grid-row:10/span 6"><div class="base"><i class="slot"></i><i class="slot"></i><i class="slot"></i><i class="slot"></i></div></div>
-    <div class="center"></div>
-   </div></div>
-   <div class="controls"><div class="dice" id="dice">⚄</div><button class="btn primary" id="roll">🎲 پرتاب تاس</button><button class="btn secondary" id="newgame">بازی جدید</button><div class="status" id="turn">نوبت قرمز است. برای شروع تاس بینداز.</div></div>
-   <div class="note">این نسخه، پیش‌نمایش رابط بازی است. برای حرکت کامل مهره‌ها، همگام‌سازی آنلاین و انتقال صدای زنده، سرور و تنظیمات ارتباطی باید به پروژه متصل شوند.</div>
-  </section>
-  <aside class="panel">
-   <h2 class="section-title">بازیکنان</h2>
-   <div class="players">
-    <div class="player"><span class="dot" style="background:var(--red)"></span><div><b>بازیکن قرمز</b><small>آماده بازی</small></div></div>
-    <div class="player"><span class="dot" style="background:var(--green)"></span><div><b>بازیکن سبز</b><small>در انتظار ورود</small></div></div>
-    <div class="player"><span class="dot" style="background:var(--blue)"></span><div><b>بازیکن آبی</b><small>در انتظار ورود</small></div></div>
-    <div class="player"><span class="dot" style="background:var(--yellow)"></span><div><b>بازیکن زرد</b><small>در انتظار ورود</small></div></div>
-   </div>
-   <h2 class="section-title">اتاق بازی</h2>
-   <div class="room"><input id="roomcode" value="MENCH-4821" aria-label="کد اتاق"><button class="btn secondary" id="copy">کپی کد</button></div>
-   <div class="controls" style="margin-top:-8px;margin-bottom:18px"><button class="btn primary" id="invite">اشتراک‌گذاری دعوت</button></div>
-   <h2 class="section-title">مکالمه صوتی</h2>
-   <div class="voice"><div><b>🎙️ میکروفون</b><p id="micstatus">برای آزمایش اجازه میکروفون را فعال کن.</p></div><button class="btn secondary" id="mic">روشن کردن</button></div>
-   <h2 class="section-title">گزارش بازی</h2><div class="log" id="log">بازی آماده است.<br>بازیکن قرمز شروع می‌کند.</div>
-   <div class="note">توجه: دکمه میکروفون در این پیش‌نمایش فقط دسترسی محلی میکروفون را آزمایش می‌کند و صدایی برای بازیکنان دیگر ارسال نمی‌کند.</div>
-  </aside>
- </div>
-</main>
-<footer>منچ‌پلاس · طراحی واکنش‌گرا برای موبایل و دسکتاپ</footer>
-<script>
-const colors=['قرمز','سبز','آبی','زرد'];let turn=0, micStream=null, lastRoll=0;
-const $=id=>document.getElementById(id);
-function log(s){$('log').innerHTML=s+'<br>'+$('log').innerHTML}
-$('roll').addEventListener('click',()=>{lastRoll=Math.floor(Math.random()*6)+1;$('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][lastRoll];$('turn').textContent=`بازیکن ${colors[turn]} عدد ${lastRoll} آورد.`;log(`${colors[turn]} تاس انداخت: ${lastRoll}`);if(lastRoll!==6){turn=(turn+1)%4;setTimeout(()=>$('turn').textContent=`نوبت ${colors[turn]} است.`,650)}else{$('turn').textContent=`${colors[turn]} شش آورد؛ یک نوبت دیگر!`}});
-$('newgame').addEventListener('click',()=>{turn=0;lastRoll=0;$('dice').textContent='⚄';$('turn').textContent='بازی از نو شروع شد؛ نوبت قرمز است.';log('بازی جدید شروع شد.')});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('roomcode').value);$('copy').textContent='کپی شد ✓';setTimeout(()=>$('copy').textContent='کپی کد',1500)}catch(e){$('roomcode').select();document.execCommand('copy')}});
-$('invite').addEventListener('click',async()=>{const text='بیا در بازی منچ من شرکت کن. کد اتاق: '+$('roomcode').value;try{if(navigator.share)await navigator.share({title:'دعوت به منچ',text});else{await navigator.clipboard.writeText(text);alert('متن دعوت کپی شد.')}}catch(e){}});
-$('mic').addEventListener('click',async()=>{if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;$('mic').textContent='روشن کردن';$('mic').classList.remove('mic-on');$('micstatus').textContent='میکروفون خاموش است.';return}try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});$('mic').textContent='خاموش کردن';$('mic').classList.add('mic-on');$('micstatus').textContent='میکروفون دستگاه فعال است؛ هنوز به بازیکنان دیگر وصل نیست.';log('میکروفون این دستگاه فعال شد.')}catch(e){$('micstatus').textContent='دسترسی به میکروفون ممکن نشد. مجوز مرورگر و HTTPS را بررسی کن.'}});
-</script>
-</body></html>
+<header class="top"><div class="brand">🎲 منچ‌پلاس</div><span class="tag" id="net">در حال اتصال…</span></header>
+<main><div class="intro"><h1>منچ آنلاین چهار نفره</h1><p>اتاق بساز، کد را برای دوستانت بفرست و از هر گوشی با هم بازی کن.</p></div>
+<div class="layout"><section class="panel">
+<svg id="board" class="board" viewBox="0 0 600 600" role="img" aria-label="صفحه منچ"></svg>
+<div class="controls"><div class="dice" id="dice">⚄</div><button class="btn primary" id="roll" disabled>🎲 پرتاب تاس</button><span class="status" id="status">برای شروع، به یک اتاق وارد شو.</span></div>
+<div class="controls" id="pieces"></div>
+<div class="hint">قانون‌ها: برای خارج کردن مهره از خانه باید ۶ بیاوری؛ با ۶ دوباره تاس می‌اندازی؛ زدن مهره حریف آن را به خانه برمی‌گرداند؛ برای رسیدن به خانه پایانی عدد دقیق لازم است.</div>
+</section>
+<aside class="panel"><h2 class="title">اتاق بازی</h2><div class="room"><input id="room" maxlength="12" aria-label="کد اتاق"><button class="btn secondary" id="join">ورود</button></div><div class="controls"><button class="btn primary" id="create">ساخت اتاق جدید</button><button class="btn secondary" id="copy">کپی دعوت</button></div>
+<h2 class="title" style="margin-top:20px">بازیکنان</h2><div class="players" id="players"></div>
+<h2 class="title">گفت‌وگوی صوتی زنده</h2><div class="voice"><div><b>🎙️ میکروفون</b><small id="mictext">برای صحبت با بازیکنان میکروفون را روشن کن.</small></div><button class="btn secondary" id="mic">روشن</button></div>
+<h2 class="title">گزارش بازی</h2><div class="log" id="log">به منچ‌پلاس خوش آمدی.</div>
+<div class="hint">ارتباط بازی و صدا از طریق Supabase Realtime و WebRTC برقرار می‌شود. برای صدا، مرورگر باید اجازه میکروفون داشته باشد و سایت روی HTTPS اجرا شود.</div></aside></div></main><footer>منچ‌پلاس · بازی آنلاین</footer>
+<audio id="remoteAudio" autoplay playsinline></audio>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://zdsyctcgaesgedwwwcyo.supabase.co';
+const SUPABASE_KEY='sb_publishable_CAKioHgvk3ELir-CB34aow_A3ASui58';
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id), names=['قرمز','سبز','زرد','آبی'], colors=['#ed5151','#20b982','#f2bd35','#5797ff'];
+const starts=[0,13,26,39], uid=crypto.randomUUID();let channel=null,seat=-1,roomCode='',players={},state=null,rolled=0,stream=null,peers=new Map(),turnBusy=false;
+const ring=[];for(let i=0;i<52;i++){const a=(-90+i*360/52)*Math.PI/180;ring.push([300+218*Math.cos(a),300+218*Math.sin(a)])}
+function fresh(){return {turn:0,rolled:0,tokens:Array.from({length:4},()=>Array(4).fill(-1)),winner:null}}
+function say(t){$('log').innerHTML=t+'<br>'+$('log').innerHTML}
+function sendState(){if(channel&&state)channel.send({type:'broadcast',event:'state',payload:{state,by:uid}})}
+function myTurn(){return seat>=0&&state&&state.turn===seat&&!state.winner}
+function draw(){const s=$('board');let h='<rect x="8" y="8" width="584" height="584" rx="18" fill="#eef2f7"/>';
+const bases=[[55,55],[345,55],[345,345],[55,345]];bases.forEach(([x,y],i)=>{h+=`<rect x="${x}" y="${y}" width="200" height="200" rx="18" fill="${colors[i]}"/><rect x="${x+35}" y="${y+35}" width="130" height="130" rx="14" fill="#fff"/>`;for(let k=0;k<4;k++)h+=`<circle cx="${x+70+(k%2)*60}" cy="${y+70+Math.floor(k/2)*60}" r="19" fill="${colors[i]}" stroke="#fff" stroke-width="4"/>`});
+ring.forEach(([x,y],i)=>{h+=`<circle cx="${x}" cy="${y}" r="13" fill="${i%13===0?colors[Math.floor(i/13)]: '#fff'}" stroke="#9aa8ba" stroke-width="2"/>`});
+for(let p=0;p<4;p++)for(let j=0;j<6;j++){const a=(-90+(starts[p]+j)*360/52)*Math.PI/180,r=218-j*31,x=300+r*Math.cos(a),y=300+r*Math.sin(a);h+=`<circle cx="${x}" cy="${y}" r="12" fill="${colors[p]}" opacity=".8" stroke="#fff" stroke-width="2"/>`}
+h+='<circle cx="300" cy="300" r="54" fill="#24344b" stroke="#fff" stroke-width="5"/><text x="300" y="309" text-anchor="middle" font-size="28">🏁</text>';
+if(state)state.tokens.forEach((arr,p)=>arr.forEach((step,j)=>{let x,y;if(step<0){const [bx,by]=bases[p];x=bx+70+(j%2)*60;y=by+70+Math.floor(j/2)*60}else if(step<=51){const [rx,ry]=ring[(starts[p]+step)%52];x=rx;y=ry}else{const a=(-90+starts[p]*360/52)*Math.PI/180,r=218-(step-51)*31;x=300+r*Math.cos(a);y=300+r*Math.sin(a)}h+=`<circle cx="${x}" cy="${y}" r="15" fill="${colors[p]}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">${j+1}</text>`}));
+s.innerHTML=h;$('roll').disabled=!myTurn()||state.rolled!==0;$('status').textContent=state.winner!==null?names[state.winner]+' برنده شد!':myTurn()?(state.rolled?'مهره‌ای را برای حرکت انتخاب کن.':'نوبت توست؛ تاس بینداز.'):'نوبت '+names[state.turn]+' است.';$('pieces').innerHTML='';if(myTurn()&&state.rolled){state.tokens[seat].forEach((v,i)=>{if(validMoves().includes(i)){const b=document.createElement('button');b.className='btn secondary';b.textContent='مهره '+(i+1)+' حرکت';b.onclick=()=>move(i);$('pieces').append(b)}})}}
+function validMoves(){if(!state||!state.rolled)return[];return state.tokens[seat].map((v,i)=>({v,i})).filter(({v})=>v===-1?state.rolled===6:v+state.rolled<=57).map(x=>x.i)}
+function move(i){if(!myTurn()||!validMoves().includes(i))return;const arr=state.tokens[seat],v=arr[i];let next=v===-1?0:v+state.rolled;arr[i]=next;if(next<=51){const idx=(starts[seat]+next)%52;for(let p=0;p<4;p++)if(p!==seat)for(let j=0;j<4;j++){const ov=state.tokens[p][j];if(ov>=0&&ov<=51&&(starts[p]+ov)%52===idx&&idx%13!==0)state.tokens[p][j]=-1}}
+if(arr.every(x=>x===57))state.winner=seat;const six=state.rolled===6;state.rolled=0;if(!six&&state.winner===null)state.turn=(state.turn+1)%4;sendState();draw();say(names[seat]+' مهره '+(i+1)+' را حرکت داد.') }
+$('roll').onclick=()=>{if(!myTurn()||state.rolled)return;state.rolled=Math.floor(Math.random()*6)+1;$('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][state.rolled];if(!validMoves().length){const six=state.rolled===6;state.rolled=0;if(!six)state.turn=(state.turn+1)%4;sendState();draw();say('حرکت ممکن نبود.')}else{sendState();draw();say(names[seat]+' عدد '+state.rolled+' آورد.')}};
+function renderPlayers(){const list=Object.values(players).sort((a,b)=>a.seat-b.seat);$('players').innerHTML=Array.from({length:4},(_,i)=>{const p=list.find(x=>x.seat===i);return `<div class="player"><span class="dot" style="background:${colors[i]}"></span><span>${names[i]} · ${p?p.name:'منتظر بازیکن'}</span></div>`}).join('')}
+async function enter(code){if(channel)await sb.removeChannel(channel);roomCode=code.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);$('room').value=roomCode;history.replaceState({},'',location.pathname+'?room='+roomCode);seat=-1;players={};channel=sb.channel('mench-'+roomCode,{config:{broadcast:{self:false},presence:{key:uid}}});channel.on('presence',{event:'sync'},()=>{const pres=channel.presenceState();players={};Object.values(pres).flat().forEach(p=>players[p.uid]=p);if(players[uid])seat=players[uid].seat;renderPlayers();if(state)draw();});
+channel.on('broadcast',{event:'state'},({payload})=>{if(payload.by!==uid&&payload.state){state=payload.state;draw()}});
+channel.on('broadcast',{event:'signal'},async({payload})=>{if(payload.to!==uid)return;await signalIn(payload)});
+channel.subscribe(async status=>{if(status==='SUBSCRIBED'){$('net').textContent='● متصل به اتاق '+roomCode;const used=new Set(Object.values(players).map(p=>p.seat));seat=[0,1,2,3].find(i=>!used.has(i));if(seat===undefined){seat=Object.values(players).find(p=>p.uid===uid)?.seat??-1}if(seat<0){say('اتاق پر است.');return}await channel.track({uid,seat,name:'بازیکن '+names[seat]});if(!state)state=fresh();sendState();draw();say('وارد اتاق '+roomCode+' شدی.');}});
+}
+$('create').onclick=()=>enter(Math.random().toString(36).slice(2,8).toUpperCase());$('join').onclick=()=>{if($('room').value.trim())enter($('room').value.trim())};$('copy').onclick=async()=>{const url=location.origin+location.pathname+'?room='+roomCode;try{await navigator.clipboard.writeText(url);$('copy').textContent='کپی شد ✓';setTimeout(()=>$('copy').textContent='کپی دعوت',1200)}catch{prompt('لینک دعوت را کپی کن',url)}};
+function pcFor(id){if(peers.has(id))return peers.get(id);const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});if(stream)stream.getTracks().forEach(t=>pc.addTrack(t,stream));pc.onicecandidate=e=>{if(e.candidate)channel.send({type:'broadcast',event:'signal',payload:{to:id,from:uid,candidate:e.candidate}})};pc.ontrack=e=>{$('remoteAudio').srcObject=e.streams[0]};pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))peers.delete(id)};peers.set(id,pc);return pc}
+async function signalIn(p){try{const pc=pcFor(p.from);if(p.offer){await pc.setRemoteDescription(p.offer);const a=await pc.createAnswer();await pc.setLocalDescription(a);channel.send({type:'broadcast',event:'signal',payload:{to:p.from,from:uid,answer:pc.localDescription}})}if(p.answer)await pc.setRemoteDescription(p.answer);if(p.candidate)await pc.addIceCandidate(p.candidate)}catch(e){console.warn(e)}}
+async function connectVoice(){for(const p of Object.values(players)){if(p.uid===uid)continue;const pc=pcFor(p.uid);if(uid.localeCompare(p.uid)<0&&pc.signalingState==='stable'){const offer=await pc.createOffer();await pc.setLocalDescription(offer);channel.send({type:'broadcast',event:'signal',payload:{to:p.uid,from:uid,offer:pc.localDescription}})}}}
+$('mic').onclick=async()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;peers.forEach(p=>p.close());peers.clear();$('mic').textContent='روشن';$('mic').classList.remove('on');$('mictext').textContent='میکروفون خاموش است.';return}try{stream=await navigator.mediaDevices.getUserMedia({audio:true});$('mic').textContent='خاموش';$('mic').classList.add('on');$('mictext').textContent='میکروفون روشن است؛ در حال اتصال به هم‌اتاقی‌ها…';await connectVoice()}catch(e){$('mictext').textContent='دسترسی میکروفون داده نشد؛ مجوز مرورگر و HTTPS را بررسی کن.'}};
+const initial=new URLSearchParams(location.search).get('room');if(initial)enter(initial);else{$('net').textContent='● آماده اتصال';draw()}
+</script></body></html>
